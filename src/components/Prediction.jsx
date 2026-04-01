@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import './Prediction.css';
+import { useEffect, useState } from 'react'
+import './Prediction.css'
 
 const PREDICTION_MODELS = {
   kurzweil: {
@@ -20,48 +20,58 @@ const PREDICTION_MODELS = {
     iq_estimate: 'Infinity',
     impact: 'Total Transformation'
   }
-};
+}
 
-const Prediction = () => {
-  const [activeModel, setActiveModel] = useState('kurzweil');
-  const [timeLeft, setTimeLeft] = useState({});
+function calculateTimeLeft(targetDate) {
+  const difference = +new Date(targetDate) - +new Date()
 
-  const calculateTimeLeft = (targetDate) => {
-    const difference = +new Date(targetDate) - +new Date();
-    let timeLeft = {};
-
-    if (difference > 0) {
-      timeLeft = {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
-      };
+  if (difference <= 0) {
+    return {
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0
     }
+  }
 
-    return timeLeft;
-  };
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / 1000 / 60) % 60),
+    seconds: Math.floor((difference / 1000) % 60)
+  }
+}
+
+function Prediction() {
+  const [activeModel, setActiveModel] = useState('kurzweil')
+  const [timeLeft, setTimeLeft] = useState(
+    calculateTimeLeft(PREDICTION_MODELS.kurzweil.date)
+  )
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(PREDICTION_MODELS[activeModel].date));
-    }, 1000);
+    const syncCountdown = () => {
+      setTimeLeft(calculateTimeLeft(PREDICTION_MODELS[activeModel].date))
+    }
 
-    return () => clearInterval(timer);
-  }, [activeModel]);
+    syncCountdown()
 
-  const model = PREDICTION_MODELS[activeModel];
+    const timer = setInterval(syncCountdown, 1000)
+    return () => clearInterval(timer)
+  }, [activeModel])
+
+  const model = PREDICTION_MODELS[activeModel]
 
   return (
     <div className="prediction-container">
       <div className="model-selector">
-        {Object.keys(PREDICTION_MODELS).map((key) => (
+        {Object.entries(PREDICTION_MODELS).map(([key, predictionModel]) => (
           <button
             key={key}
             className={`model-btn ${activeModel === key ? 'active' : ''}`}
             onClick={() => setActiveModel(key)}
+            aria-pressed={activeModel === key}
           >
-            {PREDICTION_MODELS[key].name}
+            {predictionModel.name}
           </button>
         ))}
       </div>
@@ -70,19 +80,19 @@ const Prediction = () => {
         <h2>Singularity Arrival Countdown</h2>
         <div className="timer">
           <div className="timer-segment">
-            <span className="time">{timeLeft.days || 0}</span>
+            <span className="time">{timeLeft.days}</span>
             <span className="label">Days</span>
           </div>
           <div className="timer-segment">
-            <span className="time">{timeLeft.hours || 0}</span>
+            <span className="time">{timeLeft.hours}</span>
             <span className="label">Hours</span>
           </div>
           <div className="timer-segment">
-            <span className="time">{timeLeft.minutes || 0}</span>
+            <span className="time">{timeLeft.minutes}</span>
             <span className="label">Minutes</span>
           </div>
           <div className="timer-segment">
-            <span className="time">{timeLeft.seconds || 0}</span>
+            <span className="time">{timeLeft.seconds}</span>
             <span className="label">Seconds</span>
           </div>
         </div>
@@ -104,7 +114,7 @@ const Prediction = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Prediction;
+export default Prediction

@@ -1,22 +1,27 @@
-import React from 'react';
-import './Hero.css';
+import './Hero.css'
 
-const Hero = () => {
+function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" aria-labelledby="hero-title">
       <div className="hero-content">
-        <h1 className="hero-title">The Singularity</h1>
-        <p className="hero-subtitle">특이점은 온다</p>
-        <div className="hero-divider"></div>
+        <p className="hero-kicker">2045 Signal</p>
+        <h1 id="hero-title" className="hero-title">
+          The Singularity
+        </h1>
+        <p className="hero-subtitle">특이점이 다가온다</p>
+        <div className="hero-divider" aria-hidden="true" />
         <p className="hero-description">
-          A new era of intelligence and consciousness.
+          Scan the horizon where machine intelligence, human ambition, and
+          accelerating systems begin to merge into a new technological era.
         </p>
       </div>
-      <div className="hero-background">
-        <div className="hero-glow"></div>
+
+      <div className="hero-background" aria-hidden="true">
+        <div className="hero-grid" />
+        <div className="hero-glow" />
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default Hero;
+export default Hero

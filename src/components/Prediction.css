@@ -1,13 +1,15 @@
 .prediction-container {
-  background-color: #121212;
-  color: #00ffcc;
-  padding: 30px;
-  border-radius: 12px;
-  border: 1px solid #00ffcc;
-  box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
-  margin: 20px;
-  font-family: 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
   max-width: 600px;
+  margin: 0;
+  padding: 30px;
+  border: 1px solid rgba(127, 240, 220, 0.45);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(4, 11, 24, 0.96) 0%, rgba(9, 17, 31, 0.92) 100%);
+  color: #7ff0dc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 30px rgba(19, 105, 121, 0.22);
+  font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 .model-selector {
@@ -18,29 +20,29 @@
 }
 
 .model-btn {
-  background: transparent;
-  border: 1px solid #00ffcc;
-  color: #00ffcc;
   padding: 8px 16px;
-  border-radius: 4px;
+  border: 1px solid rgba(127, 240, 220, 0.45);
+  border-radius: 999px;
+  background: rgba(7, 22, 31, 0.72);
+  color: #bafaf0;
   cursor: pointer;
+  font-weight: 700;
   transition: all 0.3s ease;
-  font-weight: bold;
 }
 
 .model-btn.active {
-  background-color: #00ffcc;
-  color: #121212;
-  box-shadow: 0 0 10px #00ffcc;
+  background-color: #7ff0dc;
+  color: #081219;
+  box-shadow: 0 0 14px rgba(127, 240, 220, 0.35);
 }
 
 .model-btn:hover {
-  background-color: rgba(0, 255, 204, 0.1);
+  background-color: rgba(127, 240, 220, 0.14);
 }
 
 .countdown-display h2 {
-  text-align: center;
   margin-bottom: 20px;
+  text-align: center;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -49,9 +51,10 @@
   display: flex;
   justify-content: space-around;
   margin-bottom: 30px;
-  background: rgba(0, 0, 0, 0.3);
   padding: 20px;
+  border: 1px solid rgba(127, 240, 220, 0.12);
   border-radius: 8px;
+  background: rgba(2, 8, 17, 0.65);
 }
 
 .timer-segment {
@@ -63,42 +66,65 @@
 .time {
   font-size: 2.5rem;
   font-weight: bold;
-  text-shadow: 0 0 10px #00ffcc;
+  text-shadow: 0 0 14px rgba(127, 240, 220, 0.7);
 }
 
 .label {
-  font-size: 0.8rem;
-  color: #888;
-  text-transform: uppercase;
   margin-top: 5px;
+  color: #7d8caf;
+  font-size: 0.8rem;
+  text-transform: uppercase;
 }
 
 .stats-panel {
-  border-top: 1px solid #333;
   padding-top: 20px;
+  border-top: 1px solid rgba(127, 240, 220, 0.18);
 }
 
 .stats-panel h3 {
   margin-bottom: 15px;
-  color: #fff;
+  color: #f5fbff;
 }
 
 .stat-item {
   display: flex;
   justify-content: space-between;
+  gap: 1rem;
   margin-bottom: 10px;
   font-size: 0.95rem;
 }
 
 .stat-label {
-  color: #ccc;
+  color: #a9b8d6;
 }
 
 .stat-value {
   font-weight: bold;
+  text-align: right;
 }
 
 .stat-value.highlight {
-  color: #ff00ff;
-  text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+  color: #8bb9ff;
+  text-shadow: 0 0 8px rgba(139, 185, 255, 0.55);
+}
+
+@media (max-width: 640px) {
+  .prediction-container {
+    padding: 1rem;
+  }
+
+  .model-selector {
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .stat-value {
+    text-align: left;
+  }
 }
