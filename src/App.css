@@ -1,61 +1,175 @@
-.App {
-  width: 100%;
+.app-shell {
   min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  background-color: #050505;
-  color: #ffffff;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #e8f0ff;
+  background-color: #05070f;
+  background-image:
+    radial-gradient(1100px 420px at 85% -20%, rgba(129, 140, 255, 0.18), transparent 58%),
+    radial-gradient(700px 260px at 8% 18%, rgba(0, 255, 204, 0.12), transparent 60%),
+    linear-gradient(180deg, #060915 0%, #04070d 100%);
+  overflow-x: hidden;
 }
 
-.main-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 2rem;
-  width: 100%;
+.content-shell {
+  width: min(1120px, calc(100% - 3rem));
+  margin: -3.5rem auto 0;
+  padding-bottom: 4rem;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
   box-sizing: border-box;
 }
 
-.card {
-  padding: 2em;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  margin-bottom: 3rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: transform 0.3s ease;
+.intro-card,
+.prediction-shell {
+  width: 100%;
+  background: linear-gradient(
+    170deg,
+    rgba(14, 18, 34, 0.85) 0%,
+    rgba(10, 14, 26, 0.75) 100%
+  );
+  border: 1px solid rgba(157, 170, 255, 0.22);
+  border-radius: 1.2rem;
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  padding: clamp(1.3rem, 3vw, 2rem);
+  box-sizing: border-box;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.08);
+.intro-card {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  gap: 0.8rem;
 }
 
-.card button {
-  background: linear-gradient(135deg, #646cff, #535bf2);
-  color: white;
-  border: none;
-  padding: 0.8rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: filter 0.2s;
+.eyebrow {
+  margin: 0;
+  color: #77f6e1;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
 }
 
-.card button:hover {
-  filter: brightness(1.1);
+.intro-card h2,
+.prediction-shell h2 {
+  margin: 0;
+  color: #f4f9ff;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.intro-card p {
+  margin: 0;
+  color: #bcc8e8;
+  font-size: clamp(0.95rem, 1.7vw, 1.05rem);
+  line-height: 1.7;
+  max-width: 64ch;
+}
+
+.prediction-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.prediction-shell .section-subtitle {
+  margin: 0;
+  color: #95a3cc;
+  font-size: 0.95rem;
+}
+
+.prediction-shell .prediction-container {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  padding: clamp(1.3rem, 3vw, 2rem);
+}
+
+.prediction-shell .model-selector {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.prediction-shell .timer {
+  gap: 0.8rem;
+}
+
+.prediction-shell .model-btn {
+  min-width: fit-content;
 }
 
 .footer {
-  padding: 4rem 2rem;
-  text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
   margin-top: auto;
+  padding: clamp(2.5rem, 6vw, 4rem) 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(130, 150, 255, 0.16);
 }
 
-.read-the-docs {
-  color: #888;
+.footer-copy {
+  margin: 0;
+  color: #8892b3;
   font-size: 0.9rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .content-shell {
+    width: min(980px, calc(100% - 2.4rem));
+    margin-top: -2.4rem;
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-shell {
+    width: calc(100% - 1.4rem);
+    margin-top: -1.8rem;
+    padding-bottom: 2.5rem;
+    gap: 1.2rem;
+  }
+
+  .intro-card,
+  .prediction-shell {
+    border-radius: 1rem;
+    padding: 1rem;
+  }
+
+  .intro-card h2,
+  .prediction-shell h2 {
+    font-size: 1.35rem;
+  }
+
+  .prediction-shell .timer {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .prediction-shell .prediction-container {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    background-attachment: fixed;
+  }
+
+  .content-shell {
+    width: calc(100% - 1rem);
+    margin-top: -1rem;
+  }
+
+  .eyebrow {
+    font-size: 0.66rem;
+  }
+
+  .footer {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
 }

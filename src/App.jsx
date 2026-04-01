@@ -1,31 +1,35 @@
-﻿import { useState } from '"'"'react'"'"
-import Hero from '"'"'./components/Hero'"'"
-import Prediction from '"'"'./components/Prediction'"'"
+import Hero from './components/Hero'
+import Prediction from './components/Prediction'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className="App">
+    <div className="app-shell">
       <Hero />
 
-      <main className="main-content">
-        <div className="card">
-          <button onClick={() => setCount((count) => count + 1)}>
-            Interactions: {count}
-          </button>
+      <main className="content-shell">
+        <section className="intro-card" aria-labelledby="mission-title">
+          <p className="eyebrow">Singularity Pulse</p>
+          <h2 id="mission-title">Threshold of the Next Era</h2>
           <p>
-            Ready for the transformation?
+            The interface below simulates a future-facing forecast where intelligence,
+            systems, and human agency converge. Toggle prediction models to explore
+            different trajectories toward the singularity.
           </p>
-        </div>
+        </section>
 
-        <Prediction />
+        <section className="prediction-shell" aria-labelledby="prediction-title">
+          <h2 id="prediction-title">Singularity Forecast Console</h2>
+          <p className="section-subtitle">
+            Live timeline projection with interactive scenario switching.
+          </p>
+          <Prediction />
+        </section>
       </main>
 
       <footer className="footer">
-        <p className="read-the-docs">
-          Initializing the futuristic prototype...
+        <p className="footer-copy">
+          Initializing the singularity interface...
         </p>
       </footer>
     </div>
