@@ -1,0 +1,26 @@
+Resolved. The ST4 cherry-pick conflict is cleanly integrated and continued.
+
+1. Confirmed we were in the correct integration worktree and active merge state (`jakal-flow-integration-st4-a1ca9c9b`) with conflicts in:
+- `src/App.jsx`
+- `test_structure.py`
+
+2. Reconciled upstream intent intentionally:
+- Kept ST2 hero composition and shared-page structure (`Hero` + `main-content` + footer shell).
+- Preserved ST3 prediction integration (`Prediction` component and related existence checks).
+- Merged test contracts from both branches (hero + prediction checks together).
+
+3. Files finalized:
+- [src/App.jsx](C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\47fe23310ddc\repo\src\App.jsx)
+- [test_structure.py](C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\47fe23310ddc\repo\test_structure.py)
+
+4. Cherry-pick continuation completed:
+- Commit: `39b4ed1` (`Interactive Prediction Component`)
+
+5. Logged merge trace:
+- [docs/RESEARCH_NOTES.md](C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\47fe23310ddc\docs\RESEARCH_NOTES.md) updated with concise ST4 conflict-resolution notes.
+
+Current status:
+- Working tree has no unresolved conflicts.
+- `git status --short` shows only untracked merge log files (`jakal-flow-logs/*`) outside code edits.
+
+No full verification run was performed here; next step if needed is `python -m pytest`.
