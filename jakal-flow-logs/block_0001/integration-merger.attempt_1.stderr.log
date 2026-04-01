@@ -1,0 +1,80 @@
+2026-04-01T08:42:15.695308Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+---
+Get-Content : Cannot find path 'C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\4c6355e8033d\re
+po\.git\CHERRY_PICK_HEAD' because it does not exist.
+At line:2 char:1
++ Get-Content .git\CHERRY_PICK_HEAD; '---'; Get-Content .git\CHERRY_PIC ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\alber\...HERRY_PICK_HEAD:String) [Get-C 
+   ontent], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+
+2026-04-01T08:42:17.355729Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Get-ChildItem : Could not find item C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\4c6355e8033
+d\repo\.git.
+At line:2 char:1
++ Get-ChildItem .git
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\alber\...8033d\repo\.git:String) [Get-C 
+   hildItem], IOException
+    + FullyQualifiedErrorId : ItemNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+
+2026-04-01T08:42:18.762100Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Get-Item : Could not find item C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\4c6355e8033d\rep
+o\.git.
+At line:2 char:1
++ Get-Item .git
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\alber\...8033d\repo\.git:String) [Get-I 
+   tem], IOException
+    + FullyQualifiedErrorId : ItemNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+ 
+
+2026-04-01T08:42:40.025521Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Get-Content : Cannot find path 'C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\4c6355e8033d\re
+po\src\main.jsx' because it does not exist.
+At line:2 char:1
++ Get-Content src/main.jsx
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\alber\...po\src\main.jsx:String) [Get-C 
+   ontent], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+
+2026-04-01T08:42:54.589171Z ERROR codex_core::exec: exec error: 디렉터리 이름이 올바르지 않습니다. (os error 267)
+2026-04-01T08:42:54.590055Z ERROR codex_core::tools::router: error=execution error: Io(Os { code: 267, kind: NotADirectory, message: "디렉터리 이름이 올바르지 않습니다." })
+2026-04-01T08:43:01.224570Z ERROR codex_core::exec: exec error: 디렉터리 이름이 올바르지 않습니다. (os error 267)
+2026-04-01T08:43:01.225331Z ERROR codex_core::tools::router: error=execution error: Io(Os { code: 267, kind: NotADirectory, message: "디렉터리 이름이 올바르지 않습니다." })
+2026-04-01T08:43:12.514171Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\4c6355e8033d\repo\src/components/Prediction.css: 지정된 파일을 찾을 수 없습니다. (os error 2)
+2026-04-01T08:43:45.776431Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+## jakal-flow-integration-st4-a1ca9c9b
+Get-ChildItem : Cannot find path 'C:\Users\alber\AppData\Local\Temp\jakal-flow-cli\4c6355e8033d\
+repo\src\components' because it does not exist.
+At line:2 char:30
++ git status --short --branch; Get-ChildItem src\components -Name
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\alber\...\src\components:String) [Get-C 
+   hildItem], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+
+2026-04-01T08:43:50.431305Z ERROR codex_core::exec: exec error: 디렉터리 이름이 올바르지 않습니다. (os error 267)
+2026-04-01T08:43:50.433394Z ERROR codex_core::tools::router: error=execution error: Io(Os { code: 267, kind: NotADirectory, message: "디렉터리 이름이 올바르지 않습니다." })
+2026-04-01T08:44:31.311475Z ERROR codex_core::exec: exec error: 디렉터리 이름이 올바르지 않습니다. (os error 267)
+2026-04-01T08:44:31.311799Z ERROR codex_core::exec: exec error: 디렉터리 이름이 올바르지 않습니다. (os error 267)
+2026-04-01T08:44:31.312431Z ERROR codex_core::tools::router: error=execution error: Io(Os { code: 267, kind: NotADirectory, message: "디렉터리 이름이 올바르지 않습니다." })
+2026-04-01T08:44:31.313054Z ERROR codex_core::tools::router: error=execution error: Io(Os { code: 267, kind: NotADirectory, message: "디렉터리 이름이 올바르지 않습니다." })
+2026-04-01T08:44:38.129838Z ERROR codex_core::exec: exec error: 디렉터리 이름이 올바르지 않습니다. (os error 267)
+2026-04-01T08:44:38.130875Z ERROR codex_core::tools::router: error=execution error: Io(Os { code: 267, kind: NotADirectory, message: "디렉터리 이름이 올바르지 않습니다." })
