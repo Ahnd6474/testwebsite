@@ -1,4 +1,4 @@
-import os
+﻿import os
 
 def test_package_json_exists():
     assert os.path.exists("package.json")

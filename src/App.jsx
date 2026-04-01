@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import Hero from './components/Hero'
-import Prediction from './components/Prediction'
+﻿import { useState } from '"'"'react'"'"
+import Hero from '"'"'./components/Hero'"'"
+import Prediction from '"'"'./components/Prediction'"'"
 import './App.css'
 
 function App() {
