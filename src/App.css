@@ -43,7 +43,7 @@
 .intro-card {
   padding: clamp(1.5rem, 3vw, 2.5rem);
   display: grid;
-  gap: 0.8rem;
+  gap: 1.5rem;
 }
 
 .eyebrow {
@@ -62,12 +62,79 @@
   letter-spacing: -0.02em;
 }
 
-.intro-card p {
+.intro-heading {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.intro-card p,
+.transition-copy p {
   margin: 0;
   color: #bcc8e8;
   font-size: clamp(0.95rem, 1.7vw, 1.05rem);
   line-height: 1.7;
+}
+
+.intro-lead {
   max-width: 64ch;
+}
+
+.narrative-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.narrative-panel,
+.transition-band {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 22, 41, 0.82) 0%,
+    rgba(9, 13, 25, 0.68) 100%
+  );
+  border: 1px solid rgba(125, 219, 255, 0.14);
+  border-radius: 1rem;
+  box-sizing: border-box;
+}
+
+.narrative-panel {
+  padding: 1.2rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.narrative-panel h3 {
+  margin: 0;
+  color: #f4f9ff;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.narrative-panel p {
+  margin: 0;
+  color: #aebbdc;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.transition-band {
+  padding: clamp(1.3rem, 2.6vw, 1.8rem);
+  display: grid;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.transition-copy {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 72ch;
+}
+
+.transition-copy h2 {
+  margin: 0;
+  color: #f4f9ff;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
 }
 
 .prediction-shell {
@@ -78,7 +145,9 @@
 .prediction-shell .section-subtitle {
   margin: 0;
   color: #95a3cc;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 64ch;
 }
 
 .prediction-shell .prediction-container {
@@ -123,6 +192,10 @@
     margin-top: -2.4rem;
     gap: 1.6rem;
   }
+
+  .narrative-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
@@ -140,7 +213,8 @@
   }
 
   .intro-card h2,
-  .prediction-shell h2 {
+  .prediction-shell h2,
+  .transition-copy h2 {
     font-size: 1.35rem;
   }
 
@@ -151,6 +225,11 @@
 
   .prediction-shell .prediction-container {
     padding: 1rem;
+  }
+
+  .narrative-panel,
+  .transition-band {
+    border-radius: 0.9rem;
   }
 }
 

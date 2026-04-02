@@ -57,6 +57,8 @@ def test_app_wires_core_sections():
     assert "<Hero />" in app_text
     assert "<Prediction />" in app_text
     assert "Singularity Forecast Console" in app_text
+    assert "From Idea to Inflection Point" in app_text
+    assert "The question is no longer whether change is coming." in app_text
 
 
 def test_prediction_component_defines_multiple_models():
